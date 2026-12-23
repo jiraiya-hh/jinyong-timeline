@@ -69,12 +69,13 @@ const path = pts => {
   return d + `L${l[0]} ${l[1]}`;
 };
 const dashed = e => e[2] === 7 || (e[0] === 'mg' && e[1] === 'rm');
+const fan = e => e[0] === 'wa' && e[1] === 'ba';
 const col = j => j === 7 ? 'var(--soft)' : `var(--l${j})`;
 const marks = [...Array(8)].map((_, j) => `<marker id="a${j}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="${col(j)}"/></marker>`).join('');
 const paths = g.edges.map((ed, i) => {
   const s = ed.sections[0], e = E[i];
   const pts = [s.startPoint, ...(s.bendPoints || []), s.endPoint].map(p => [Math.round(p.x * 10) / 10, Math.round(Y(p.y) * 10) / 10]);
-  return `<path class="e" data-i="${i}" d="${path(pts)}" fill="none" stroke="${col(e[2])}" stroke-width="2.5"${dashed(e) ? ` stroke-dasharray="7 5"` : ''} marker-end="url(#a${e[2]})"/>`;
+  return `<path class="e" data-i="${i}" d="${path(pts)}" fill="none" stroke="${col(e[2])}" stroke-width="2.5"${fan(e) ? ` stroke-dasharray="2 6" stroke-linecap="round"` : dashed(e) ? ` stroke-dasharray="7 5"` : ''} marker-end="url(#a${e[2]})"/>`;
 }).join('');
 
 const bandHtml = eras.map((t, k) => {
@@ -83,7 +84,7 @@ const bandHtml = eras.map((t, k) => {
 }).join('');
 
 // Rewrite each box's position, then the canvas around them.
-html = html.replace(/(<button type="button" class="bx[^"]*" id="n-(\w+)"(?: data-aka="[^"]*")? data-era="\d" style="--c:var\(--l\d\));left:\d+px;top:\d+px;height:\d+px/g,
+html = html.replace(/(<button type="button" class="bx[^"]*" id="n-(\w+)"(?: data-aka="[^"]*")? data-era="\d" style="--c:var\(--[a-z0-9]+\));left:\d+px;top:\d+px;height:\d+px/g,
   (_, pre, id) => { const c = pos[id]; return `${pre};left:${Math.round(c.x)}px;top:${Math.round(Y(c.y))}px;height:${Math.round(c.height)}px`; });
 const boxes = html.match(/<button type="button" class="bx[\s\S]*?(?=<\/div><\/div><\/section>)/)[0];
 html = html.replace(/<div class="cv" id="cv"[\s\S]*?(?=<\/div><\/div><\/section>)/,
@@ -101,12 +102,12 @@ eras.forEach((t, k) => {
   const a = bands[k], b = k + 1 < eras.length ? bands[k + 1] : height;
   cells.push(`<mxCell id="band${k}" value="${esc(t)}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=${k % 2 ? '#fbefed' : '#ffffff'};strokeColor=#ddd3d0;align=left;verticalAlign=top;spacingLeft=10;fontStyle=1;fontColor=#b8241b;" vertex="1" parent="1"><mxGeometry x="0" y="${Math.round(a)}" width="${width}" height="${Math.round(b - a)}" as="geometry"/></mxCell>`);
 });
-for (const m of html.matchAll(/<button type="button" class="bx( hero)?" id="n-(\w+)"(?: data-aka="[^"]*")? data-era="\d" style="--c:var\(--l(\d)\);left:(\d+)px;top:(\d+)px;height:(\d+)px">[\s\S]*?<b>(.*?)<\/b><span class="zh"[^>]*>(.*?)<\/span>(?:<small>(.*?)<\/small>)?/g)) {
-  const [, hero, id, l, x, y, h, b, zh, sm] = m, c = HEX[l];
+for (const m of html.matchAll(/<button type="button" class="bx( hero)?" id="n-(\w+)"(?: data-aka="[^"]*")? data-era="\d" style="--c:var\(--(?:l(\d)|soft)\);left:(\d+)px;top:(\d+)px;height:(\d+)px">[\s\S]*?<b>(.*?)<\/b><span class="zh"[^>]*>(.*?)<\/span>(?:<small>(.*?)<\/small>)?/g)) {
+  const [, hero, id, l, x, y, h, b, zh, sm] = m, c = HEX[l ?? 7];
   const label = `<b>${b}</b><br>${zh}${sm ? `<br><font style="font-size:11px">${strip(sm)}</font>` : ''}`;
   cells.push(`<mxCell id="${id}" value="${esc(label)}" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=${c};fillColor=${hero ? c : c + '1a'};fontColor=${hero ? '#ffffff' : '#1b1514'};" vertex="1" parent="1"><mxGeometry x="${x}" y="${y}" width="${W}" height="${h}" as="geometry"/></mxCell>`);
 }
-E.forEach((e, i) => cells.push(`<mxCell id="e${i}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=${HEX[e[2]]};endArrow=block;endFill=1;${dashed(e) ? 'dashed=1;' : ''}" edge="1" parent="1" source="${e[0]}" target="${e[1]}"><mxGeometry relative="1" as="geometry"/></mxCell>`));
+E.forEach((e, i) => cells.push(`<mxCell id="e${i}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=${HEX[e[2]]};endArrow=block;endFill=1;${fan(e) ? 'dashed=1;dashPattern=1 4;' : dashed(e) ? 'dashed=1;' : ''}" edge="1" parent="1" source="${e[0]}" target="${e[1]}"><mxGeometry relative="1" as="geometry"/></mxCell>`));
 const xml = `<mxfile host="app.diagrams.net"><diagram id="all" name="သိုင်းအမွေ Tree"><mxGraphModel grid="1" gridSize="10" page="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`;
 fs.writeFileSync(new URL('../jinyong-tree.drawio', import.meta.url), xml);
 const RAW = 'https://raw.githubusercontent.com/jiraiya-hh/jinyong-timeline/main/jinyong-tree.drawio';
