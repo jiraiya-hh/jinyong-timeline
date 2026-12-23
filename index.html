@@ -17,7 +17,8 @@ a{color:var(--red)}.tint{background:var(--tint)}
 .seal{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:5px;background:var(--c);color:var(--bg);font:900 18px/1 "Noto Serif TC",serif;text-decoration:none;flex:none}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head><body>
 <style>
 .hero{position:relative;background:#12304d;color:#fff;overflow:hidden}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
@@ -88,6 +89,18 @@ td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;col
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ctl button,.btn{font:inherit;font-size:15px;display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:4px 12px;border-radius:6px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none}
 .ctl button[aria-pressed=true]{outline:3px solid var(--c,var(--red))}.btn{background:var(--red);color:var(--bg);border-color:var(--red);font-weight:600}
 </style>
+<section class="w" id="where"><h2>ယနေ့ မြေပုံပေါ်က နေရာများ</h2>
+<p>ဝတ္ထုထဲက နေရာတွေကို ယနေ့ တရုတ်နဲ့ ကမ္ဘာ့မြေပုံပေါ် တင်ထားပါတယ်။ အစက်ကို နှိပ်ရင် ဘယ်ဝတ္ထု၊ ဘာဖြစ်ခဲ့လဲ ပေါ်ပါမယ်။</p>
+<p class="s">အစက်ပြတ် အဝိုင်းက ဝတ္ထုဖန်တီးချက် (သို့) ခန့်မှန်းနေရာပါ။</p>
+<style>
+#wmap{height:min(70vh,560px);margin-top:12px;border:1px solid var(--line);border-radius:10px;z-index:0}
+.leaflet-popup-content{font:14px/1.7 "Noto Sans Myanmar",Padauk,"Myanmar Text",sans-serif;margin:12px 14px}
+.leaflet-popup-content b{font-size:15px}.pp-n{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.pp-n span{color:#fff;border-radius:4px;padding:0 6px;font-size:12px}
+.pp-t{color:#566472;font-size:13px}
+</style>
+<div class="ctl" id="wf" role="group" aria-label="ဝတ္ထု ရွေးရန်"></div>
+<div id="wmap" role="region" aria-label="ဝတ္ထုနေရာ မြေပုံ"></div>
+</section>
 <section class="w" id="tree"><h2>ချိတ်ဆက်မှု Tree</h2>
 <p>အပေါ်ကနေ အောက်ကို ခေတ်အလိုက် စီထားပါတယ်။ လူတစ်ယောက်ကို နှိပ်ရင် သူ့ရဲ့ အမွေလမ်းကြောင်း တစ်ခုလုံး ပေါ်လာပါမယ်။ နောက်တစ်ခါ နှိပ်ရင် အကုန်ပြန်ပေါ်ပါမယ်။ ဘေးတိုက် ဆွဲကြည့်လို့ ရပါတယ်။</p>
 <p class="s">အရောင်က လမ်းကြောင်း၊ မီးခိုးမျဉ်းပြတ်က မိသားစု၊ ပန်းရောင်မျဉ်းပြတ်က ပရိသတ်ယူဆချက်ပါ။ «နောက်ဆုံးမူ» ဆိုတာ 新修版 ပါ။</p>
@@ -115,7 +128,7 @@ td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;col
 <div class="oth chow">
 <div><b>Royal Tramp ၁ နဲ့ ၂ (1992)</b>鹿鼎記 · 鹿鼎記II 神龍教<br><span class="s">«ဝေရှောင်ပေါင်» ဝတ္ထုကို ရုပ်ရှင်ရိုက်တာ။ စတီဖင်ချောက ဝေရှောင်ပေါင်ပါ။ ဉာဏ်နဲ့ ပါးစပ်နဲ့ အသက်ရှင်တဲ့ ဇာတ်ကောင်မို့ သူနဲ့ အံကိုက်ပါ။</span></div>
 <div><b>Kung Fu Hustle (2004)</b>功夫<br><span class="s">အိမ်ပိုင်ရှင် လင်မယားက ကိုယ့်ကိုယ်ကို ရန်ကော့နဲ့ ရှောင်လုံနွီလို့ နောက်ပြောင်တယ်။ အိမ်ရှင်မရဲ့ ခြင်္သေ့ဟောက်သံ (獅子吼) က «နဂါးနိုင်ဓား» ထဲက ရှဲ့ရွှင် (謝遜) ရဲ့ သိုင်း၊ ဖားသိုင်း (蛤蟆功) က အောက်ယန်ဖုန်း (歐陽鋒) ရဲ့ သိုင်းပါ။</span></div>
-<div><b>TVB «မက်မုံမြေက ချစ်တေးတစ်ပုဒ်» (1983)</b>射鵰英雄傳<br><span class="s">မကျော်ကြားခင်က နာမည်မရှိတဲ့ စုန်စစ်သား (宋兵乙) အဖြစ် ပါခဲ့တယ်။ ချက်ချင်း အသတ်ခံရတဲ့ ခဏလေးပါ။</span></div>
+<div><b>TVB «မက်မုံမြေက ချစ်တေးတစ်ပုဒ်» (1983)</b>射鵰英雄傳<br><span class="s">မကျော်ကြားခင်က နာမည်မရှိတဲ့ စုန်စစ်သား (宋兵乙) အဖြစ် ခဏလေး ပါခဲ့တယ်။ မေချောင်ဖုန်း (梅超風) ရဲ့ လက်ဝါးတစ်ချက်နဲ့ ချက်ချင်း သေသွားတဲ့ အခန်းပါ။</span></div>
 </div></section>
 <section class="tint qz" id="quiz"><div class="w"><h2>မှတ်မိသလား စစ်ကြည့်ရန်</h2><div id="qz"></div><p id="sc" role="status"></p></div></section>
 
@@ -210,4 +223,26 @@ $('qz').innerHTML=Q.map((q,i)=>`<fieldset><legend>${q[0]}</legend><div class="op
 $('qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=Q[b.dataset.i],f=b.closest('fieldset'),r=+b.dataset.j===q[2];
 f.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('ok')});if(!r)b.classList.add('no');
 f.querySelector('.ans').textContent=(r?'မှန်တယ်။ ':'မမှန်ပါ။ ')+q[3];done++;ok+=r;if(done===Q.length)$('sc').textContent=`ရမှတ် ${ok} / ${Q.length}`});
-}</script></body></html>
+}</script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>{
+const P=[[39.18, 112.87, "ယန်မင် တံတိုင်းဝ", "雁門關", "ရှန်စီ ပြည်နယ်", [0], "ရှောင်ဖုန်းရဲ့ မိဘတွေ အသတ်ခံရတဲ့ နေရာ။ ဇာတ်သိမ်းမှာလည်း သူ ဒီမှာပဲ ကိုယ့်ကိုယ်ကို အဆုံးစီရင်တယ်။", 0], [34.51, 112.94, "ရှောင်လင်ကျောင်း", "少林寺", "ဟီနန် ပြည်နယ်၊ ဆုံရှန်တောင်", [0, 2, 3, 4, 5], "ဝတ္ထုအများစုမှာ ပါတယ်။ ကျွဲ့ယွမ်က ဒီမှာ ကျိုယန်ကျမ်းကို တတ်ခဲ့တယ်။", 0], [25.69, 100.16, "တာ့လီ", "大理", "ယူနန် ပြည်နယ်", [0, 1], "သွမ့်မင်းမျိုးရဲ့ တာ့လီနိုင်ငံ မြို့တော်။ ယိရန်လက်ညိုးရဲ့ မူရင်းနေရာ။", 0], [34.8, 114.31, "ခိုင်ဖုန်း", "開封 (汴京)", "ဟီနန် ပြည်နယ်", [0], "မြောက်ပိုင်း စုန်မင်းဆက်ရဲ့ မြို့တော်။", 0], [38.49, 106.23, "ရှီရှ မြို့တော်", "西夏 興慶府", "နင်ရှ ဒေသ (ယင်ချွမ်)", [0], "ရှီးကျူက ရှီရှ မင်းသမီးနဲ့ လက်ထပ်တယ်။", 0], [43.0, 86.0, "ထျန်ရှန် တောင်တန်း", "天山 縹緲峰", "ရှင်ကျန်း ဒေသ", [0], "ရှောင်ယောင်ဂိုဏ်းဆက် လင်ကျိုး နန်းတော်ရှိတဲ့ တောင်။ တောင်ထိပ်ကတော့ ဝတ္ထုဖန်တီးချက်။", 1], [30.75, 120.76, "ကျားရှင်", "嘉興 煙雨樓", "ကျဲ့ကျန်း ပြည်နယ်", [1], "ကော့ကျင့်နဲ့ ယန်ခန်းကို ပြိုင်သင်ပေးဖို့ လောင်းကြေးထပ်ပြီး ၁၈ နှစ်အကြာ ပြိုင်ပွဲလုပ်တဲ့ မြို့။", 0], [30.25, 120.16, "လင်အန် (ဟန်ကျိုး)", "臨安", "ကျဲ့ကျန်း ပြည်နယ်", [1, 2], "တောင်ပိုင်း စုန် မြို့တော်။ အနားက နျူကျားရွာမှာ ကော့ကျင့်ရဲ့ ဖခင် နေခဲ့တယ်။", 0], [29.8, 122.29, "ပန်းပွင့်ကျွန်း", "桃花島", "ကျဲ့ကျန်း၊ ကျိုးရှန် ကျွန်းစု", [1, 2], "ဟွမ်ရုန်ရဲ့ ဖခင် ဟွမ်ယောင်ရှီးရဲ့ ကျွန်း။ ဒီနာမည်နဲ့ ကျွန်း တကယ်ရှိပါတယ်။", 0], [34.48, 110.08, "ဟွာရှန်တောင်", "華山", "ရှန့်ရှီး ပြည်နယ်", [1, 2, 4], "ဟွာရှန် သိုင်းပြိုင်ပွဲ။ «စိန်ခေါ်သံ» မှာတော့ လင်းဟူချုံးရဲ့ ဟွာရှန်ဂိုဏ်း။", 0], [34.11, 108.53, "ကျုံနန်တောင်", "終南山 重陽宮 · 古墓", "ရှန့်ရှီး ပြည်နယ်", [1, 2], "ဝမ်ချုန်းယန်ရဲ့ ချွမ်ကျန့်ဂိုဏ်းနဲ့ ရှောင်လုံနွီရဲ့ ရှေးဟောင်းဂူ။", 0], [47.9, 106.9, "မွန်ဂိုလ် မြက်ခင်း", "蒙古草原", "မွန်ဂိုလီးယား", [1], "ကော့ကျင့် ကြီးပြင်းတဲ့ နေရာ၊ ဂျင်ဂစ်ခန်ရဲ့ တပ်စခန်း။", 1], [32.01, 112.12, "ရှန်ယန်", "襄陽", "ဟူပေ့ ပြည်နယ်", [2, 3], "ကော့ကျင့်နဲ့ ဟွမ်ရုန် မွန်ဂိုကို ကာကွယ်တဲ့ မြို့။ ဓားနှစ်လက်ရဲ့ ဇာစ်မြစ်။", 0], [32.4, 111.0, "ဝူတန်တောင်", "武當山", "ဟူပေ့ ပြည်နယ်", [3, 4], "ကျန်းစန်းဖုန်း တည်တဲ့ ဝူတန်ဂိုဏ်း။ ထိုက်ကျိ မွေးရာ။", 0], [29.52, 103.33, "အော့မေတောင်", "峨嵋山", "စီချွမ် ပြည်နယ်", [3], "ကော့ရှန်း တည်တဲ့ အော့မေဂိုဏ်း။", 0], [35.8, 94.5, "ကွမ်းမင်တိန်", "崑崙山 光明頂", "ချင်ဟိုင် ဒေသ (ခန့်မှန်း)", [3], "မင်ဂိုဏ်း ဌာနချုပ်။ ဂိုဏ်းခြောက်ခု ဝိုင်းတိုက်တဲ့ နေရာ။ ကွင်းလွင်တောင်တန်းပေါ်မှာ ထားတာ ခန့်မှန်းချက်ပါ။", 1], [26.07, 119.3, "ဖူကျိုး", "福州 福威鏢局", "ဖူကျန့် ပြည်နယ်", [4], "လင်ဖင်ကျစ်ရဲ့ မိသားစု ကုန်စည်စောင့် လုပ်ငန်း။ ပိရှဲ့ဓားကျမ်းကြောင့် လုကြတယ်။", 0], [25.43, 119.01, "ဖူထျန် ရှောင်လင်", "莆田 少林寺", "ဖူကျန့် ပြည်နယ်", [4], "နေကြာကျမ်း ရှိခဲ့တဲ့ ကျောင်း။ ဒုယွမ်ဘုန်းကြီး (နောင် လင်ယွမ်ထူ) ကနေ ပိရှဲ့ဓားကျမ်း ဖြစ်လာတယ်။", 0], [32.39, 119.41, "ယန်ကျိုး", "揚州", "ကျန်ဆူး ပြည်နယ်", [5], "ဝေရှောင်ပေါင် မွေးရာမြို့။", 0], [39.91, 116.39, "ပေကျင်း", "北京", "ပေကျင်း", [0, 5], "«ဝေရှောင်ပေါင်» မှာ ခန်းရှီးဧကရာဇ်ရဲ့ နန်းတော်။ «ထန်လုံ» ခေတ်မှာတော့ ခီတန် လျောင်နိုင်ငံရဲ့ တောင်မြို့တော်၊ ရှောင်ဖုန်းက တောင်ပိုင်းမင်း ဖြစ်တယ်။", 0], [39.03, 113.59, "ဝူထိုင်တောင်", "五台山 清涼寺", "ရှန်စီ ပြည်နယ်", [5], "ရှွန်ကျိဧကရာဇ် ဘုန်းကြီးဝတ်ပြီး ပုန်းနေတယ်လို့ ဝတ္ထုက ရေးတယ်။", 0], [25.04, 102.71, "ကူမင်း", "昆明", "ယူနန် ပြည်နယ်", [5], "ဝူစန်းကွေ့ ပိုင်တဲ့ ယူနန်။ သမိုင်းမှာ ဒီကနေ မြန်မာဘက် ချီတက်ခဲ့တယ်။", 0], [21.86, 95.98, "အင်းဝ", "阿瓦", "မြန်မာ၊ မန္တလေးတိုင်း", [5], "မင်ဧကရာဇ် ယုံလီ ခိုလှုံရာ။ 1662 မှာ ပြည်မင်းက ဝူစန်းကွေ့ဆီ လွှဲပေးလိုက်တယ် (သမိုင်းအဖြစ်မှန်)။", 0], [23.0, 120.2, "ထိုင်ဝမ်", "臺灣", "ထိုင်ဝမ်", [5], "ကျန့်မိသားစု (鄭氏) အုပ်ချုပ်တဲ့ ကျွန်း။ ချင်းက 1683 မှာ သိမ်းတယ်။", 0], [51.97, 116.58, "နာချင့်စခ်", "尼布楚", "ရုရှား", [5], "1689 ချင်း–ရုရှား စာချုပ်။ ဝတ္ထုထဲမှာ ဝေရှောင်ပေါင်က စေ့စပ်သူထဲ ပါတယ်။", 0]];
+const NV=['ထန်လုံ','မက်မုံမြေက ချစ်တေးတစ်ပုဒ်','သိန်းငှက်သူရဲကောင်း','နဂါးနိုင်ဓား','သိုင်းလောက စိန်ခေါ်သံ','ဝေရှောင်ပေါင်'];
+const NC=['#c0392b','#1d5fb0','#6d3ea6','#00796f','#b35c00','#3b4a5a'];
+const el=document.getElementById('wmap'),wf=document.getElementById('wf');
+if(window.L&&el){
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+const m=L.map(el,{scrollWheelZoom:false,worldCopyJump:true});
+L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(dark?'dark_all':'light_all')+'/{z}/{x}/{y}{r}.png',{maxZoom:12,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(m);
+const mk=P.map(p=>{const c=NC[p[5][0]];const k=L.circleMarker([p[0],p[1]],{radius:9,color:c,weight:p[7]?2:3,dashArray:p[7]?'3 3':null,fillColor:c,fillOpacity:p[7]?.25:.75});
+k.bindPopup(`<b>${p[2]}</b> <span lang="zh-Hant">${p[3]}</span><div class="pp-t">ယနေ့: ${p[4]}</div><div class="pp-n">${p[5].map(i=>`<span style="background:${NC[i]}">${NV[i]}</span>`).join('')}</div>${p[6]}`);
+k.bindTooltip(p[2],{direction:'top',offset:[0,-8]});k.addTo(m);return k});
+const all=L.featureGroup(mk);m.fitBounds(all.getBounds(),{padding:[24,24]});
+let on=-1;
+wf.innerHTML=`<button type="button" data-w="-1" aria-pressed="true">အားလုံး</button>`+NV.map((n,i)=>`<button type="button" data-w="${i}" aria-pressed="false" style="--c:${NC[i]}"><span style="width:12px;height:12px;border-radius:50%;background:${NC[i]};flex:none"></span>${n}</button>`).join('');
+wf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;on=+b.dataset.w;
+wf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const sel=[];mk.forEach((k,i)=>{const v=on<0||P[i][5].includes(on);if(v){k.addTo(m);sel.push(k)}else k.remove()});
+if(sel.length)m.fitBounds(L.featureGroup(sel).getBounds(),{padding:[40,40],maxZoom:6})});
+}else if(el){el.textContent='မြေပုံ မဖွင့်နိုင်ပါ (အင်တာနက် လိုပါတယ်)။';el.style.cssText+='height:auto;padding:16px'}
+}</script>
+</body></html>
