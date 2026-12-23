@@ -93,7 +93,7 @@ td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;col
 <p>ဝတ္ထုထဲက နေရာတွေကို ယနေ့ တရုတ်နဲ့ ကမ္ဘာ့မြေပုံပေါ် တင်ထားပါတယ်။ အစက်ကို နှိပ်ရင် ဘယ်ဝတ္ထု၊ ဘာဖြစ်ခဲ့လဲ ပေါ်ပါမယ်။</p>
 <p class="s">အစက်ပြတ် အဝိုင်းက ဝတ္ထုဖန်တီးချက် (သို့) ခန့်မှန်းနေရာပါ။</p>
 <style>
-#wmap{height:min(70vh,560px);margin-top:12px;border:1px solid var(--line);border-radius:10px;z-index:0}
+#wmap .leaflet-tile-pane{filter:saturate(.35) contrast(.95) brightness(1.03)}@media(prefers-color-scheme:dark){#wmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.4) brightness(.85)}}#wmap{background:var(--tint);height:min(70vh,560px);margin-top:12px;border:1px solid var(--line);border-radius:10px;z-index:0}
 .leaflet-popup-content{font:14px/1.7 "Noto Sans Myanmar",Padauk,"Myanmar Text",sans-serif;margin:12px 14px}
 .leaflet-popup-content b{font-size:15px}.pp-n{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.pp-n span{color:#fff;border-radius:4px;padding:0 6px;font-size:12px}
 .pp-t{color:#566472;font-size:13px}
@@ -230,9 +230,8 @@ const NV=['ထန်လုံ','မက်မုံမြေက ချစ်တ�
 const NC=['#c0392b','#1d5fb0','#6d3ea6','#00796f','#b35c00','#3b4a5a'];
 const el=document.getElementById('wmap'),wf=document.getElementById('wf');
 if(window.L&&el){
-const dark=matchMedia('(prefers-color-scheme: dark)').matches;
 const m=L.map(el,{scrollWheelZoom:false,worldCopyJump:true});
-L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(dark?'dark_all':'light_all')+'/{z}/{x}/{y}{r}.png',{maxZoom:12,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(m);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
 const mk=P.map(p=>{const c=NC[p[5][0]];const k=L.circleMarker([p[0],p[1]],{radius:9,color:c,weight:p[7]?2:3,dashArray:p[7]?'3 3':null,fillColor:c,fillOpacity:p[7]?.25:.75});
 k.bindPopup(`<b>${p[2]}</b> <span lang="zh-Hant">${p[3]}</span><div class="pp-t">ယနေ့: ${p[4]}</div><div class="pp-n">${p[5].map(i=>`<span style="background:${NC[i]}">${NV[i]}</span>`).join('')}</div>${p[6]}`);
 k.bindTooltip(p[2],{direction:'top',offset:[0,-8]});k.addTo(m);return k});
