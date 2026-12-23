@@ -449,5 +449,6 @@ T.forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 document.querySelectorAll('.sb a').forEach(a=>a.addEventListener('click',e=>{if(a.dataset.tab){switchTab(a.dataset.tab)}if(a.getAttribute('href')==='#more')document.getElementById('more').open=true}));
 addEventListener('hashchange',()=>{const h=location.hash;if(h&&h!=='#explore'){const t=document.querySelector(h);const d=t&&t.closest('details.more-all');if(d)d.open=true}});
 switchTab('map');
+const h0=location.hash;if(h0==='#tree'){switchTab('tree');setTimeout(()=>document.getElementById('explore').scrollIntoView(),60)}else if(h0==='#more'){document.getElementById('more').open=true;setTimeout(()=>document.getElementById('more').scrollIntoView(),60)}
 }</script>
 </body></html>
