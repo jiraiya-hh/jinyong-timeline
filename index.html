@@ -108,13 +108,17 @@ td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;col
 <p>ဝတ္ထုထဲက နေရာတွေကို ယနေ့ တရုတ်နဲ့ ကမ္ဘာ့မြေပုံပေါ် တင်ထားပါတယ်။ အစက်ကို နှိပ်ရင် ဘယ်ဝတ္ထု၊ ဘာဖြစ်ခဲ့လဲ ပေါ်ပါမယ်။</p>
 <p class="s">အစက်ပြတ် အဝိုင်းက ဝတ္ထုဖန်တီးချက် (သို့) ခန့်မှန်းနေရာပါ။</p>
 <style>
+.tl{display:flex;gap:12px;align-items:center;margin-top:14px}.tl button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--soft);background:var(--red);color:var(--bg);font-size:16px;cursor:pointer}
+.tr{position:relative;flex:1}#ty{width:100%;accent-color:var(--red);height:28px;margin:0}#tk{position:relative;height:10px}#tk span{position:absolute;top:0;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--c)}
+.leaflet-rl-pane path{animation:rf .6s ease-out}@keyframes rf{from{opacity:0}}#to{margin:6px 0 0;min-height:3.2em;line-height:1.6}#to b{font-size:18px;color:var(--red)}
 #wmap{background:var(--tint);height:min(70vh,560px);margin-top:12px;border:1px solid var(--line);border-radius:10px;z-index:0}
 .leaflet-popup-content{font:14px/1.7 "Noto Sans Myanmar",Padauk,"Myanmar Text",sans-serif;margin:12px 14px}
 .leaflet-popup-content b{font-size:15px}.pp-n{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.pp-n span{color:#fff;border-radius:4px;padding:0 6px;font-size:12px}
 .pp-t{color:#566472;font-size:13px}
 </style>
 <div class="ctl" id="wf" role="group" aria-label="ဝတ္ထု ရွေးရန်"></div>
-<div id="wmap" role="region" aria-label="ဝတ္ထုနေရာ မြေပုံ"></div>
+<div class="tl"><button type="button" id="tp" aria-label="ဖွင့်ရန်">▶</button><div class="tr"><input id="ty" type="range" min="1090" max="1699" step="1" value="1090" aria-label="ခုနှစ်"><div id="tk" aria-hidden="true"></div></div></div>
+<p id="to" role="status"></p><p class="s" id="wy" role="status"></p><div id="wmap" role="region" aria-label="ဝတ္ထုနေရာ မြေပုံ"></div>
 </section>
 <section class="w" id="tree"><h2>ချိတ်ဆက်မှု Tree</h2>
 <p>အပေါ်ကနေ အောက်ကို ခေတ်အလိုက် စီထားပါတယ်။ လူတစ်ယောက်ကို နှိပ်ရင် သူ့ရဲ့ အမွေလမ်းကြောင်း တစ်ခုလုံး ပေါ်လာပါမယ်။ နောက်တစ်ခါ နှိပ်ရင် အကုန်ပြန်ပေါ်ပါမယ်။ ဘေးတိုက် ဆွဲကြည့်လို့ ရပါတယ်။</p>
@@ -153,7 +157,7 @@ td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;col
 မြန်မာဘုရင်များ: <a href="https://en.wikipedia.org/wiki/List_of_Burmese_monarchs">List of Burmese monarchs</a>၊ <a href="https://en.wikipedia.org/wiki/Pye_Min">ပြည်မင်း</a>၊ <a href="https://en.wikipedia.org/wiki/Yongli_Emperor">ယုံလီဧကရာဇ်</a>၊ ဘုရင်တစ်ပါးချင်းစီကို ဇယားထဲမှာ ဝီကီပီးဒီးယား လင့်ခ်နဲ့ ချိတ်ထားပါတယ်<br>
 သိုင်းချိတ်ဆက်မှု အသစ်: <a href="https://wuxiasociety.com/wang-chongyang/">ဝမ်ချုန်းယန် ↔ ရိတုန်း</a>၊ <a href="https://en.wikipedia.com/wiki/Jiuyang_Zhenjing">ကျိုယန်ကျမ်း သုံးဂိုဏ်း</a>၊ <a href="https://wuxiasociety.com/lin-yuantu/">နေကြာကျမ်း → ပိရှဲ့ဓားကျမ်း</a><br>
 စတီဖင်ချော: <a href="https://en.wikipedia.org/wiki/Royal_Tramp_II">Royal Tramp</a>၊ <a href="https://www.bilibili.com/opus/488252238692909991">Kung Fu Hustle</a><br>
-ထပ်ဖတ်ရန်: <a href="https://jinyong.fandom.com/">Jin Yong Wiki (Fandom)</a>၊ <a href="https://en.wikipedia.org/wiki/Jin_Yong">Wikipedia: Jin Yong</a>၊ <a href="https://en.wikipedia.org/wiki/Condor_Trilogy">Condor Trilogy</a>။ မြေပုံ: <a href="https://www.esri.com/">Esri</a> Light/Dark Gray Canvas၊ <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+ထပ်ဖတ်ရန်: <a href="https://jinyong.fandom.com/">Jin Yong Wiki (Fandom)</a>၊ <a href="https://en.wikipedia.org/wiki/Jin_Yong">Wikipedia: Jin Yong</a>၊ <a href="https://en.wikipedia.org/wiki/Condor_Trilogy">Condor Trilogy</a>။ ခေတ်ဟောင်း နယ်နိမိတ်: <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a> (GPL-3.0၊ ကြမ်းကြမ်းပဲ)။ မြေပုံ: <a href="https://www.esri.com/">Esri</a> Light/Dark Gray Canvas၊ <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
 <p>ကိုးကားချက်မပါတဲ့ ဇာတ်လမ်းအသေးစိတ်တွေက ဝတ္ထုအကြောင်း အထွေထွေဗဟုသုတအပေါ် အခြေခံပြီး မူရင်းစာအုပ်နဲ့ စာကြောင်းလိုက် မတိုက်ရသေးပါ။</p></footer>
 
 <script>{
@@ -283,13 +287,33 @@ L.tileLayer(ES+'Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,pane:'lb'}).ad
 const mk=P.map(p=>{const c=NC[p[5][0]];const k=L.circleMarker([p[0],p[1]],{radius:9,color:p[7]?c:'#fff',weight:2,dashArray:p[7]?'3 3':null,fillColor:c,fillOpacity:p[7]?.35:.9});
 k.bindPopup(`<b>${p[2]}</b> <span lang="zh-Hant">${p[3]}</span><div class="pp-t">ယနေ့: ${p[4]}</div><div class="pp-n">${p[5].map(i=>`<span style="background:${NC[i]}">${NV[i]}</span>`).join('')}</div>${p[6]}`,{autoPanPadding:[24,24],maxWidth:300});
 k.bindTooltip(p[2],{direction:'top',offset:[0,-8]});k.addTo(m);return k});
+let on=-1;m.createPane('rl').style.zIndex=300;
+const YR=['~1100','~1200','~1259','~1300','~1500','~1700'];let RG=null,RL=null;
+fetch('data/realms.geojson').then(r=>r.json()).then(g=>{RG=g;if(on>=0)realm(on)}).catch(()=>{});
+const wy=document.getElementById('wy');
+const realm=i=>{if(RL){RL.remove();RL=null}wy.textContent='';if(i<0||!RG)return;
+RL=L.geoJSON({type:'FeatureCollection',features:RG.features.filter(f=>f.properties.e===i)},{pane:'rl',
+style:f=>({color:f.properties.c,weight:1.2,opacity:.55,fillColor:f.properties.c,fillOpacity:.13}),
+onEachFeature:(f,l)=>l.bindTooltip(f.properties.n+(f.properties.z?' '+f.properties.z:''),{sticky:true,direction:'top'})}).addTo(m);
+wy.textContent='အရောင်ဖျော့ နယ်မြေ: '+YR[i]+' ဝန်းကျင် နိုင်ငံနယ်နိမိတ် (ကြမ်းကြမ်း) — '+[...new Set(RG.features.filter(f=>f.properties.e===i).map(f=>f.properties.n))].join('၊ ')};
 const all=L.featureGroup(mk);window.WMAP={m,mk,P};m.fitBounds(all.getBounds(),{padding:[24,24]});
-let on=-1;
 wf.innerHTML=`<button type="button" data-w="-1" aria-pressed="true">အားလုံး</button>`+NV.map((n,i)=>`<button type="button" data-w="${i}" aria-pressed="false" style="--c:${NC[i]}"><span style="width:12px;height:12px;border-radius:50%;background:${NC[i]};flex:none"></span>${n}</button>`).join('');
-wf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;on=+b.dataset.w;m.closePopup();
-wf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-const sel=[];mk.forEach((k,i)=>{const v=on<0||P[i][5].includes(on);if(v){k.addTo(m);sel.push(k)}else k.remove()});
-if(sel.length)m.fitBounds(L.featureGroup(sel).getBounds(),{padding:[40,40],maxZoom:6})});
+const pick=(i,fit)=>{on=i;m.closePopup();realm(on);wf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.w===i));
+const sel=[];mk.forEach((k,j)=>{const v=on<0||P[j][5].includes(on);if(v){k.addTo(m);sel.push(k)}else k.remove()});
+if(fit&&sel.length)m.fitBounds(L.featureGroup(sel).getBounds(),{padding:[40,40],maxZoom:6})};
+// timeline slider
+const ER=[[1090,1150,'~1091–1094','ပုဂံခေတ် (ကျန်စစ်သား)'],[1150,1232,'~1200–1227','ပုဂံခေတ် (နရပတိစည်သူ၊ ထီးလိုမင်းလို)'],[1232,1300,'~1237–1259','ပုဂံခေတ် နှောင်းပိုင်း (ကျစွာ၊ နရသီဟပတေ့)'],[1300,1430,'~1336–1360','ပင်းယ / စစ်ကိုင်း၊ အင်းဝ အစ'],[1430,1610,'~1500 ဝန်းကျင်','အင်းဝ နှောင်း၊ တောင်ငူ (ဘုရင့်နောင်)'],[1610,1700,'~1669–1689','ညောင်ရမ်းခေတ် (ပြည်မင်း)']];
+const MID=[1092,1215,1250,1350,1500,1680],ty=document.getElementById('ty'),to=document.getElementById('to'),tp=document.getElementById('tp');
+const eraOf=y=>ER.findIndex(r=>y>=r[0]&&y<r[1]);
+const lab=()=>{if(on<0){to.textContent='ခုနှစ် ရွှေ့ကြည့်ပါ (သို့) ▶ နှိပ်ပါ';return}const y=+ty.value,r=ER[on];to.innerHTML=`<b>${y}</b> ခုနှစ် · ${NV[on]} <span class="s">(${r[2]})</span><br><span class="s">မြန်မာ: ${r[3]}</span>`};
+document.getElementById('tk').innerHTML=MID.map((y,i)=>`<span style="left:${(y-1090)/610*100}%;--c:${NC[i]}" title="${NV[i]}"></span>`).join('');
+let tm=null;const stop=()=>{if(tm){clearInterval(tm);tm=null;tp.textContent='▶';tp.setAttribute('aria-label','ဖွင့်ရန်')}};
+const slide=()=>{const i=eraOf(+ty.value);if(i!==on)pick(i,false);lab()};
+ty.addEventListener('input',()=>{stop();slide()});
+tp.onclick=()=>{if(tm)return stop();if(+ty.value>=1699)ty.value=1090;tp.textContent='⏸';tp.setAttribute('aria-label','ရပ်ရန်');
+if(on<0)m.fitBounds(all.getBounds(),{padding:[24,24]});tm=setInterval(()=>{ty.value=Math.min(1699,+ty.value+3);slide();if(+ty.value>=1699)stop()},70)};
+wf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();const i=+b.dataset.w;pick(i,true);if(i>=0)ty.value=MID[i];lab()});
+lab();
 }else if(el){el.textContent='မြေပုံ မဖွင့်နိုင်ပါ (အင်တာနက် လိုပါတယ်)။';el.style.cssText+='height:auto;padding:16px'}
 }</script>
 <script>{
