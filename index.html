@@ -79,7 +79,7 @@ h1{font-size:clamp(29px,5vw,48px);line-height:1.55;margin:0;font-weight:800;max-
 table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.8;table-layout:fixed}
 th{text-align:left;font-size:14px;padding:8px 10px;border-bottom:3px solid var(--red)}
 td{vertical-align:top;padding:14px 10px;border-bottom:1px solid var(--line)}
-#tb tr:nth-child(odd){background:var(--bg)}#tb tr:nth-child(even){background:color-mix(in srgb,var(--red) 14%,var(--bg))}#tb td:first-child{padding-left:14px}#tb td:last-child{padding-right:14px}#tb tr:hover{box-shadow:inset 4px 0 0 var(--red)}
+#table>.w{max-width:1600px;padding-left:max(16px,2.5vw);padding-right:max(16px,2.5vw)}#table td{padding-top:18px;padding-bottom:18px}#tb tr:nth-child(odd){background:var(--bg)}#tb tr:nth-child(even){background:color-mix(in srgb,var(--red) 14%,var(--bg))}#tb td:first-child{padding-left:14px}#tb td:last-child{padding-right:14px}#tb tr:hover{box-shadow:inset 4px 0 0 var(--red)}
 td b{font-size:16px}td div+div{margin-top:7px}td .zh{font-size:14px}
 .yr{display:block;font-size:21px;font-weight:800;color:var(--red);line-height:1.5}
 @media(max-width:899px){table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:18px 0;border-top:3px solid var(--red)}
@@ -88,7 +88,7 @@ td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;col
 </style>
 <section class="tint" id="table"><div class="w"><h2>ခေတ်ကာလ ဇယား</h2>
 <p>ခုနှစ်တွေက ဝတ္ထုထဲက ဇာတ်လမ်းကာလ ခန့်မှန်းချက်ဖြစ်ပြီး မင်းဆက်တစ်ခုလုံးရဲ့ ကာလ မဟုတ်ပါ။</p>
-<table><thead><tr><th style="width:13%">ခေတ်ကာလ<th style="width:16%">မြန်မာခေတ်<th style="width:15%">ဝတ္ထု<th style="width:17%">ဇာတ်ကောင်<th style="width:18%">သိုင်းပညာ<th>ချိတ်ဆက်မှု</tr></thead><tbody id="tb"></tbody></table></div></section>
+<table><thead><tr><th style="width:10%">ခေတ်ကာလ<th style="width:19%">မြန်မာခေတ်<th style="width:13%">ဝတ္ထု<th style="width:16%">ဇာတ်ကောင်<th style="width:17%">သိုင်းပညာ<th>ချိတ်ဆက်မှု</tr></thead><tbody id="tb"></tbody></table></div></section>
 
 <style>
 .zh{white-space:nowrap}.sheet{overflow:auto;border:1px solid var(--line);background:var(--bg);margin-top:12px}
