@@ -9,11 +9,11 @@ let html = fs.readFileSync(file, 'utf8');
 const sizes = fs.existsSync(new URL('sizes.json', import.meta.url))
   ? JSON.parse(fs.readFileSync(new URL('sizes.json', import.meta.url), 'utf8')) : {};
 
-const W = 168, HEAD = 46, R = 26;
+const W = 168, HEAD = 46, R = 26, SLACK = 16;
 const eras = JSON.parse(html.match(/const ERAS=(\[.*?\]);/)[1]);
 const E = JSON.parse(html.match(/const E=(\[\[.*?\]\]);/)[1]);
-const nodes = [...html.matchAll(/<button type="button" class="bx[^"]*" id="n-(\w+)"(?: data-aka="[^"]*")? data-era="(\d)"[^>]*?height:(\d+)px[^>]*>/g)]
-  .map(m => ({ id: m[1], era: +m[2], h: sizes[m[1]] || +m[3] }));
+const nodes = [...html.matchAll(/<button type="button" class="bx[^"]*" id="n-(\w+)"(?: data-aka="[^"]*")? data-era="(\d)"[^>]*?;(?:min-)?height:(\d+)px[^>]*>/g)]
+  .map(m => ({ id: m[1], era: +m[2], h: (sizes[m[1]] || +m[3]) + SLACK }));
 
 const elk = new ELK();
 const g = await elk.layout({
@@ -84,8 +84,8 @@ const bandHtml = eras.map((t, k) => {
 }).join('');
 
 // Rewrite each box's position, then the canvas around them.
-html = html.replace(/(<button type="button" class="bx[^"]*" id="n-(\w+)"(?: data-aka="[^"]*")? data-era="\d" style="--c:var\(--[a-z0-9]+\));left:\d+px;top:\d+px;height:\d+px/g,
-  (_, pre, id) => { const c = pos[id]; return `${pre};left:${Math.round(c.x)}px;top:${Math.round(Y(c.y))}px;height:${Math.round(c.height)}px`; });
+html = html.replace(/(<button type="button" class="bx[^"]*" id="n-(\w+)"(?: data-aka="[^"]*")? data-era="\d" style="--c:var\(--[a-z0-9]+\));left:\d+px;top:\d+px;(?:min-)?height:\d+px/g,
+  (_, pre, id) => { const c = pos[id]; return `${pre};left:${Math.round(c.x)}px;top:${Math.round(Y(c.y))}px;min-height:${Math.round(c.height)}px`; });
 const boxes = html.match(/<button type="button" class="bx[\s\S]*?(?=<\/div><\/div><\/section>)/)[0];
 html = html.replace(/<div class="cv" id="cv"[\s\S]*?(?=<\/div><\/div><\/section>)/,
   `<div class="cv" id="cv" style="width:${width}px;height:${height}px">${bandHtml}<svg aria-hidden="true"><defs>${marks}</defs>${paths}</svg>${boxes}`);
@@ -102,7 +102,7 @@ eras.forEach((t, k) => {
   const a = bands[k], b = k + 1 < eras.length ? bands[k + 1] : height;
   cells.push(`<mxCell id="band${k}" value="${esc(t)}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=${k % 2 ? '#fbefed' : '#ffffff'};strokeColor=#ddd3d0;align=left;verticalAlign=top;spacingLeft=10;fontStyle=1;fontColor=#b8241b;" vertex="1" parent="1"><mxGeometry x="0" y="${Math.round(a)}" width="${width}" height="${Math.round(b - a)}" as="geometry"/></mxCell>`);
 });
-for (const m of html.matchAll(/<button type="button" class="bx( hero)?" id="n-(\w+)"(?: data-aka="[^"]*")? data-era="\d" style="--c:var\(--(?:l(\d)|soft)\);left:(\d+)px;top:(\d+)px;height:(\d+)px">[\s\S]*?<b>(.*?)<\/b><span class="zh"[^>]*>(.*?)<\/span>(?:<small>(.*?)<\/small>)?/g)) {
+for (const m of html.matchAll(/<button type="button" class="bx( hero)?" id="n-(\w+)"(?: data-aka="[^"]*")? data-era="\d" style="--c:var\(--(?:l(\d)|soft)\);left:(\d+)px;top:(\d+)px;(?:min-)?height:(\d+)px">[\s\S]*?<b>(.*?)<\/b><span class="zh"[^>]*>(.*?)<\/span>(?:<small>(.*?)<\/small>)?/g)) {
   const [, hero, id, l, x, y, h, b, zh, sm] = m, c = HEX[l ?? 7];
   const label = `<b>${b}</b><br>${zh}${sm ? `<br><font style="font-size:11px">${strip(sm)}</font>` : ''}`;
   cells.push(`<mxCell id="${id}" value="${esc(label)}" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=${c};fillColor=${hero ? c : c + '1a'};fontColor=${hero ? '#ffffff' : '#1b1514'};" vertex="1" parent="1"><mxGeometry x="${x}" y="${y}" width="${W}" height="${h}" as="geometry"/></mxCell>`);

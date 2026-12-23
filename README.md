@@ -17,6 +17,7 @@
 ## ဖိုင်များ
 
 - `index.html`: စာမျက်နှာ တစ်ခုလုံး
+- `og.png`: share လုပ်ရင် ပေါ်တဲ့ ပုံ (1200×630)
 - `data/realms.geojson`: ဝတ္ထုခေတ်အလိုက် နိုင်ငံနယ်နိမိတ် (historical-basemaps၊ GPL-3.0)
 - `jinyong-tree.drawio`: draw.io (diagrams.net) မှာ ဖွင့်ပြင်လို့ရတဲ့ tree
 - `tools/build-tree.mjs`: tree ကို ELK.js နဲ့ ပြန်စီတဲ့ script (`cd tools && npm i && node build-tree.mjs`)
