@@ -9,7 +9,7 @@ let html = fs.readFileSync(file, 'utf8');
 const sizes = fs.existsSync(new URL('sizes.json', import.meta.url))
   ? JSON.parse(fs.readFileSync(new URL('sizes.json', import.meta.url), 'utf8')) : {};
 
-const W = 168, HEAD = 46, R = 26, SLACK = 16;
+const W = 168, HEAD = 46, R = 26, SLACK = 10;
 const eras = JSON.parse(html.match(/const ERAS=(\[.*?\]);/)[1]);
 const E = JSON.parse(html.match(/const E=(\[\[.*?\]\]);/)[1]);
 const nodes = [...html.matchAll(/<button type="button" class="bx[^"]*" id="n-(\w+)"(?: data-aka="[^"]*")? data-era="(\d)"[^>]*?;(?:min-)?height:(\d+)px[^>]*>/g)]
