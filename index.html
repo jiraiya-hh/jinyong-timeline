@@ -70,7 +70,7 @@ body.rolled{overflow:hidden}
 .roller::before{top:-14px}.roller::after{bottom:-14px}
 .tie{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;pointer-events:none}
 .tie .band{position:absolute;left:calc(50% - 70px);width:140px;top:50%;height:34px;margin-top:-17px;background:linear-gradient(180deg,#a8261a,#c9402c 45%,#8f1f15);box-shadow:0 4px 12px rgb(0 0 0/.45);border-radius:3px}
-.tie .tag{position:relative;margin-top:34px;transform:translateY(118px);pointer-events:auto;text-align:center;background:linear-gradient(180deg,#f3ead8,#e6d9bd);color:#1b1a17;padding:16px 26px 18px;border-radius:6px;border-top:5px solid #c23b22;box-shadow:0 14px 34px rgb(0 0 0/.5);min-width:230px}
+.tie .tag{cursor:pointer;position:relative;margin-top:34px;transform:translateY(118px);pointer-events:auto;text-align:center;background:linear-gradient(180deg,#f3ead8,#e6d9bd);color:#1b1a17;padding:16px 26px 18px;border-radius:6px;border-top:5px solid #c23b22;box-shadow:0 14px 34px rgb(0 0 0/.5);min-width:230px}
 .tie .tag::before{content:'';position:absolute;left:50%;top:-78px;width:2px;height:74px;background:#c23b22;margin-left:-1px}
 .tie .tt{display:block;font:800 22px/1.6 "Noto Serif Myanmar",serif}.tie .ts{display:block;font-size:14px;color:#6b6457}
 .tie button{font:inherit;font-size:16px;margin-top:10px;padding:6px 20px;border-radius:22px;border:0;background:#c23b22;color:#fff;cursor:pointer;box-shadow:0 4px 10px -4px rgb(120 20 10/.6)}
@@ -156,7 +156,7 @@ body.rolled{overflow:hidden}
  <filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".06 .9" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
 </svg>
 
-<div class="cover" id="cover"></div><div class="tie" id="tie"><div class="band" aria-hidden="true"></div><div class="tag"><span class="tt">ကျင်ယုံ သိုင်းလောက</span><span class="ts">လက်ဆွဲ ပန်းချီကား တစ်ချပ်</span><button type="button" id="unroll">ဖြန့်ကြည့်ရန်</button></div></div>
+<div class="cover" id="cover"></div><div class="tie" id="tie"><div class="band" aria-hidden="true"></div><div class="tag"><span class="tt">ကျင်ယုံ သိုင်းလောက</span><span class="ts">လက်ဆွဲ ပန်းချီကား တစ်ချပ်</span></div></div>
 <div class="roll" id="roll" aria-hidden="true"><div class="roller" id="rl"></div><div class="roller" id="rr"></div></div>
 
 <div class="hud" id="hud" aria-live="polite"><b id="hy">ဘီစီ ~473</b><span id="hn">ယွဲ့ပျိုဖြူ၏ဓား</span><a href="#explore" data-tab="map">↓ မြေပုံ / Tree</a></div>
@@ -262,7 +262,7 @@ function unroll(){if(opened)return;opened=true;
    .fromTo('#sun',{scale:.2,opacity:0},{scale:1,opacity:1,duration:.8,ease:'back.out(1.6)'},'-=.3')
    .fromTo('#title',{'--r':'0%'},{'--r':'140%',duration:1.4,ease:'power2.out'},'-=.4')
    .from('.intro .sub,.intro .khint',{opacity:0,y:12,stagger:.15,duration:.5},'-=.8');return tl}
-$('unroll').onclick=unroll;['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>unroll(),{once:true,passive:true}));
+document.querySelector('#tie .tag').onclick=unroll;['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>unroll(),{once:true,passive:true}));
 if(location.hash){const t=unroll();if(t)t.progress(1)}else setTimeout(unroll,1800);
 
 // ---- horizontal scroll ----
