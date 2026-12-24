@@ -156,7 +156,7 @@ body.rolled{overflow:hidden}
  <filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".06 .9" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
 </svg>
 
-<div class="cover" id="cover"></div><div class="tie" id="tie"><div class="band" aria-hidden="true"></div><div class="tag"><span class="tt">ကျင်ယုံ သိုင်းလောက</span><span class="ts">လက်ဆွဲ ပန်းချီကား တစ်ချပ်</span></div></div>
+<div class="cover" id="cover"></div><div class="tie" id="tie"><div class="band" aria-hidden="true"></div><div class="tag"><span class="tt">ကျင်ယုံ သိုင်းလောက</span></div></div>
 <div class="roll" id="roll" aria-hidden="true"><div class="roller" id="rl"></div><div class="roller" id="rr"></div></div>
 
 <div class="hud" id="hud" aria-live="polite"><b id="hy">ဘီစီ ~473</b><span id="hn">ယွဲ့ပျိုဖြူ၏ဓား</span><a href="#explore" data-tab="map">↓ မြေပုံ / Tree</a></div>
@@ -207,7 +207,7 @@ const SEC={0:'#explore',1:'#explore',2:'#explore',3:'#explore',4:'#explore',5:'#
 // ---- build panels ----
 const track=document.getElementById('track'),$=id=>document.getElementById(id);
 const intro=document.createElement('div');intro.className='pn intro';
-intro.innerHTML=`<div class="sun" id="sun"></div><div><h1 id="title" class="ink-reveal">ကျင်ယုံ သိုင်းလောက</h1><p class="sub">ဝတ္ထု ၇ ပုဒ်၊ နှစ် ၂၀၀၀ ကျော် — လက်ဆွဲ ပန်းချီကား တစ်ချပ်</p><p class="khint"><i></i> ဆက်ဆွဲ (သို့) scroll</p></div>`;
+intro.innerHTML=`<div class="sun" id="sun"></div><div><h1 id="title" class="ink-reveal">ကျင်ယုံ သိုင်းလောက</h1><p class="sub">ဝတ္ထု ၇ ပုဒ်၊ နှစ် ၂၀၀၀ ကျော်</p><p class="khint"><i></i> ဆက်ဆွဲ (သို့) scroll</p></div>`;
 track.appendChild(intro);
 V.forEach((v,i)=>{const lin=LIN.map((l,j)=>i>=SPAN[j][0]&&i<=SPAN[j][1]?`<u style="--c:var(--${l[2]})" title="${l[1]}">${l[0]}</u>`:'').join('');
  const a=document.createElement('article');a.className='pn vg';a.dataset.i=i;
